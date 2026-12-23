@@ -1,20 +1,144 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Neumorphism</title>
-    <link rel="stylesheet" href="style.css" />
-    <script src="main.js" type="module"></script>
-  </head>
-  <body>
-    <h1 class="title trash">Neumorphism</h1>
+<head>
+<meta charset="utf-8">
+<title>Neumorphism, from two CSS shadows to one lit sheet | Dev24</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Neumorphism in two timelines: our original page from March 2020, kept as it was, and the 2026 one where the whole page is a single sheet under a lamp you move.">
+<meta name="theme-color" content="#48233c">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://miguel-bento-github.github.io/neumorphism/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.dataset.era = location.hash === '#2020' ? '2020' : '2026';</script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header><nav aria-label="Timelines"><a href="#2020">2020</a><a href="#2026">2026</a><i aria-hidden="true"></i></nav></header>
 
-    <p class="explanation trash">
-      Hover the button or click on the button for different manifestations.
-    </p>
+<main id="now">
+  <div id="sheet" aria-hidden="true"><canvas></canvas></div>
+  <div id="lamp" aria-hidden="true"></div>
 
-    <div class="manifestation"></div>
-    <div class="reset">reset</div>
-  </body>
+  <section id="hero">
+    <h1><span class="sr">Neumorphism</span><span data-stage="title" aria-hidden="true"></span></h1>
+    <p>This whole page is one sheet of rubber with a lamp above it. <span class="mouse">You are holding the lamp.</span><span class="touch">Drag the lamp around.</span></p>
+  </section>
+
+  <section id="under">
+    <div class="say"><h2>Nothing lies on top of the page</h2>
+    <p>A normal card floats and drops its shadow on whatever is below. A neumorphic one is the page itself, bulging because something seems to push from behind.</p>
+    <p>We put a few things behind this one. Let the air out to see what they are.</p></div>
+    <div data-stage="things" role="img" aria-label="A key, a leaf, scissors, a nut, a paper clip and a spoon showing through the sheet"></div>
+    <label class="slide wide"><span>Air</span><span class="run"><i data-c data-z="-8" data-r="40" data-b="9"></i><b data-c data-z="15" data-round data-form="dish" data-b="12"></b><input type="range" id="air" min="0" max="100" value="35"></span></label>
+  </section>
+
+  <section id="recipe">
+    <div class="say"><h2>The pill from 2020, made again</h2>
+    <p>The old pill had a light shadow on one side and a dark one on the other. They were a drawing of a lamp, so moving your mouse around it did nothing.</p>
+    <p>Now the pill is a height, and the lamp is really there.</p></div>
+    <ol class="row">
+      <li><div class="old" aria-hidden="true"></div><h3>Two shadows</h3><p>The original CSS, with its light stuck at the top left.</p></li>
+      <li><div><i data-c data-z="17" data-r="999" data-b="13"></i></div><h3>One slope</h3><p>The edge climbs and levels off without a crease, like the sheet it is part of.</p></li>
+      <li><div><i data-c data-z="21" data-r="999" data-b="30" data-form="dome"></i></div><h3>A fuller belly</h3><p>Same outline with the middle raised. The shadow gets longer by itself.</p></li>
+      <li><div><i data-c data-z="-17" data-r="999" data-b="13"></i></div><h3>And inside out</h3><p>Turn the height negative and it becomes a hole. No second set of shadows needed.</p></li>
+    </ol>
+  </section>
+
+  <section id="forms">
+    <div class="say"><h2>Twelve ways to push a sheet</h2>
+    <p>In 2020 the style had four shapes, and the generators offered the same four: flat, concave, convex and pressed. A sheet can do a lot more than that.</p>
+    <p>Press any of them to push it through to the other side.</p></div>
+    <ul id="grid"></ul>
+  </section>
+
+  <section id="panel">
+    <div class="say"><h2>The controls of this page</h2>
+    <p>These are ordinary buttons and sliders, pushed out of the same sheet. They change the page you are looking at, the lamp included.</p></div>
+    <form id="board" onsubmit="return false">
+      <i class="plate" data-c data-z="13" data-r="56" data-b="22"></i>
+      <div class="clock"><i data-c data-z="-9" data-round data-b="16"></i><span data-stage="clock" role="img" aria-label="A clock with the time where you are"></span></div>
+      <div class="knobs">
+        <label class="dial"><i data-c data-z="24" data-round data-form="knob" data-b="13"></i><b data-c data-lamp="on" data-round data-z="2" data-b="4"></b><input type="range" id="tall" min="60" max="520" value="210"><span>Height of the lamp</span></label>
+        <label class="dial"><i data-c data-z="24" data-round data-form="knob" data-b="13"></i><b data-c data-lamp="on" data-round data-z="2" data-b="4"></b><input type="range" id="bright" min="25" max="150" value="100"><span>Brightness</span></label>
+      </div>
+      <div class="rest">
+        <fieldset class="sheets"><legend>Colour of the sheet</legend>
+          <label><input type="radio" name="sheet" value="#48233c" checked><i data-c data-z="-8" data-round data-b="8"></i><u style="--c:#48233c"></u><span>Plum</span></label>
+          <label><input type="radio" name="sheet" value="#1f4a46"><i data-c data-z="-8" data-round data-b="8"></i><u style="--c:#1f4a46"></u><span>Pine</span></label>
+          <label><input type="radio" name="sheet" value="#6b2c1c"><i data-c data-z="-8" data-round data-b="8"></i><u style="--c:#6b2c1c"></u><span>Brick</span></label>
+          <label><input type="radio" name="sheet" value="#29366e"><i data-c data-z="-8" data-round data-b="8"></i><u style="--c:#29366e"></u><span>Ink</span></label>
+          <label><input type="radio" name="sheet" value="#3a3634"><i data-c data-z="-8" data-round data-b="8"></i><u style="--c:#3a3634"></u><span>Slate</span></label>
+        </fieldset>
+        <fieldset class="tabs"><legend>Made of</legend>
+          <i class="tray" data-c data-z="-8" data-r="30" data-b="9"></i><i class="chosen" data-c data-z="15" data-r="22" data-b="10"></i>
+          <label><input type="radio" name="made" value="rubber" checked>Rubber</label><label><input type="radio" name="made" value="satin">Satin</label><label><input type="radio" name="made" value="felt">Felt</label>
+        </fieldset>
+        <label class="line"><span>Shadows and all</span><span class="switch"><i data-c data-z="-9" data-r="40" data-b="9"></i><b data-c data-z="17" data-round data-b="11"></b><em data-c data-lamp="on" data-r="5" data-z="1" data-b="3"></em><input type="checkbox" role="switch" id="relief" checked></span></label>
+      </div>
+    </form>
+  </section>
+
+  <section id="sight">
+    <div class="say"><h2>The problem it always had</h2>
+    <p>A button in the colour of the page is only there as long as you can see its shadow. In sunlight, on a bad screen or with low vision it goes away.</p>
+    <p>Drag the slider and see which of these you could still use.</p></div>
+    <div id="pair">
+      <div class="set"><button type="button" class="key" aria-pressed="true" aria-label="Alarm, the 2020 way"><i data-c data-z="-12" data-r="40" data-b="13"></i></button><button type="button" class="key" aria-pressed="false" aria-label="Radio, the 2020 way"><i data-c data-z="17" data-r="40" data-b="13"></i></button><p><b>Only a shadow</b><span id="r1"></span></p></div>
+      <div class="set"><button type="button" class="key" aria-pressed="true"><i data-c data-z="-12" data-r="40" data-b="13"></i><em data-c data-lamp="on" data-r="6" data-z="1" data-b="3"></em><span>Alarm</span></button><button type="button" class="key" aria-pressed="false"><i data-c data-z="17" data-r="40" data-b="13"></i><em data-c data-lamp="off" data-r="6" data-z="-3" data-b="3"></em><span>Radio</span></button><p><b>A word and a small lamp</b><span id="r2"></span></p></div>
+      <div id="haze" aria-hidden="true"></div>
+    </div>
+    <label class="slide wide"><span>Worse eyesight</span><span class="run"><i data-c data-z="-8" data-r="40" data-b="9"></i><b data-c data-z="15" data-round data-form="dish" data-b="12"></b><input type="range" id="eyes" min="0" max="100" value="0"></span></label>
+  </section>
+
+  <section id="care">
+    <h2>If you want to use it for real</h2>
+    <ul>
+      <li><h3>Raise what can be pressed</h3><p>Leave cards and headings flat. On a page full of bumps every one of them looks like a button.</p></li>
+      <li><h3>Never let the shadow say it alone</h3><p>Whether something is on needs a word, a mark or a light with a contrast of at least 3 to 1. That is what the accessibility guidelines ask of anything you operate.</p></li>
+      <li><h3>Pick a colour from the middle</h3><p>Black has no room for a shadow and white has none for a highlight. This is the oldest rule of the style and it hasn't changed.</p></li>
+      <li><h3>Keep one lamp</h3><p>As soon as two shadows disagree about where the light is, the material is gone and you are looking at blurry boxes.</p></li>
+    </ul>
+  </section>
+  <footer><span>© 2026 dev24</span><a href="https://www.dev24.net/brands/neumorphism/">The brand</a><a href="../claymorphic/">The same thing for claymorphism</a><a href="license.txt">License</a><a href="third-party.txt">Font</a><a href="https://www.dev24.net/">dev24.net</a></footer>
+</main>
+
+<main id="then">
+  <div id="original"><iframe title="The Neumorphism page from March 2020" data-src="2020/index.html"></iframe><p>This is the page as it was on 14 March 2020, with nothing changed. <a href="#story">See how it was made</a></p></div>
+
+  <section id="story"><h2>One winter of soft shadows</h2>
+    <ol>
+      <li><time datetime="2019-11-05">5 November 2019</time><p>Oleksandr Plyuto posts a banking app on Dribbble and asks what apps would look like if skeuomorphism had stayed alive and kept evolving. It spreads fast.</p><a href="https://dribbble.com/shots/7994421-Skeuomorph-Mobile-Banking">The drawing</a></li>
+      <li><time datetime="2019-12">December 2019</time><p>Michał Malewicz writes down how it works: a card made of the same material as the page, with a light shadow on one side and a dark one on the other. Jason Kelley calls it neuomorphism in a comment. Malewicz drops the o.</p><a href="https://squareblack.com/neumorphism">The article</a></li>
+      <li class="ours"><time datetime="2020-03-14">14 March 2020</time><p>We put up our page. It has a title, one line of explanation and a single button that is a pill until you touch it.</p><a href="https://github.com/Miguel-Bento-Github/neumorphism/commit/f293250">The commit</a></li>
+      <li><time datetime="2020-03-20">20 March 2020</time><p>CSS-Tricks explains the technique and collects the arguments against it.</p><a href="https://css-tricks.com/neumorphism-and-css/">The article</a></li>
+      <li><time datetime="2020-04-09">9 April 2020</time><p>Axess Lab looks at the original drawing through a low vision filter and can hardly find the buttons.</p><a href="https://axesslab.com/neumorphism/">The article</a></li>
+      <li><time datetime="2020-11-12">12 November 2020</time><p>Apple releases macOS Big Sur, whose icons have depth and shadows again.</p><a href="https://en.wikipedia.org/wiki/Neumorphism">More on Wikipedia</a></li>
+      <li><time datetime="2021">2021</time><p>Malewicz looks back. The style never took over, he writes, but it did bring inner shadows back, and those lead straight to claymorphism.</p><a href="../claymorphic/#2022">Our page about that</a></li>
+    </ol>
+  </section>
+
+  <section id="build"><div><h2>One pill in five lines</h2>
+    <p>This is the CSS we wrote, added one line at a time. The first line matters most, because the pill has to be the colour of the page.</p>
+    <ol id="steps"></ol></div>
+    <div class="table"><i></i></div>
+  </section>
+
+  <section id="walk"><h2>Then the light went for a walk</h2>
+    <p>Nothing in the page knows where the light is. To make it move we wrote out the shadows for every stop on its way round and let the browser fill in the rest.</p>
+    <div class="reels">
+      <figure><div class="reel"><i class="spin"></i></div><figcaption>Under the mouse, four stops in twelve seconds</figcaption><input type="range" min="0" max="1000" value="125" aria-label="Place in the first animation"></figure>
+      <figure><div class="reel"><i class="turn"></i></div><figcaption>After a click, twelve stops in sixteen seconds, some of them turquoise</figcaption><input type="range" min="0" max="1000" value="333" aria-label="Place in the second animation"></figure>
+    </div>
+  </section>
+
+  <section id="limit"><h2>What it couldn't do</h2>
+    <p>The light belongs to the pill, so the title above it is lit from somewhere else. The pill can go in or out and has no shape in between. And its bright side reaches a contrast of only <b id="ratio"></b> with the page, where the guidelines ask for 3 to 1.</p>
+    <p>In 2026 we put a real lamp over it.</p>
+    <a class="on" href="#2026">Go to 2026</a>
+  </section>
+  <footer><span>© 2026 dev24</span><a href="https://github.com/Miguel-Bento-Github/neumorphism">The code</a><a href="https://www.dev24.net/">dev24.net</a></footer>
+</main>
+</body>
 </html>
